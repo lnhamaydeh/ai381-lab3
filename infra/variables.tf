@@ -45,5 +45,5 @@ variable "host_port" {
 variable "replicas" {
   description = "How many copies of the app to run"
   type        = number
-  default     = 1
+  default     = 2
 }
