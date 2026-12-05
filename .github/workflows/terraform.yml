@@ -69,7 +69,13 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh pr comment ${{ github.event.pull_request.number }} --body-file plan.txt
+        run: |
+          {
+            echo '```'
+            cat plan.txt
+            echo '```'
+          } > comment.md
+          gh pr comment ${{ github.event.pull_request.number }} --body-file comment.md
 
       - name: Apply (only on main)
         if: github.event_name == 'push'
